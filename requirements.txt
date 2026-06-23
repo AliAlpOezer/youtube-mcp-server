@@ -1,0 +1,4 @@
+# YouTube MCP server dependencies. Install (into your user site-packages) with:
+#   py -m pip install --user -r requirements.txt
+mcp
+yt-dlp
