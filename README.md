@@ -19,7 +19,7 @@ Most YouTube MCPs hand the model one flat wall of caption text. This one:
 
 | Tool | What it does |
 |------|--------------|
-| `get_transcript(url, lang="en")` | Transcript as clean, reflowed prose, organised under the video's chapter headings when present. Prefers manual captions, falls back to auto-generated and language variants. |
+| `get_transcript(url, lang="en", start, end, query, full)` | Transcript as clean prose under the video's chapter headings. Long transcripts return an outline with timestamps and sizes first; narrow with `start`/`end` or `query`, or pass `full=true` for everything. Prefers manual captions, falls back to auto-generated and language variants. |
 | `get_video_info(url)` | title, channel, duration, upload date, views, chapter list, and description (JSON). |
 
 ## Install
@@ -60,7 +60,7 @@ python -c "import server; print(server._fetch_transcript('dQw4w9WgXcQ')[:300])"
 
 ## How it works
 
-1. `FastMCP` registers the tools and serves them over **stdio**.
+1. `MCPServer` (MCP SDK v2) registers the tools and serves them over **stdio**.
 2. A single yt-dlp `extract_info` call returns caption-track URLs **plus** chapters and
    metadata; the chosen `json3` caption track is then fetched in one more request.
 3. Caption cues are reflowed into prose and bucketed under the video's chapters by

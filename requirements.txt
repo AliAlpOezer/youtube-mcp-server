@@ -1,4 +1,4 @@
-# YouTube MCP server dependencies. Install (into your user site-packages) with:
-#   py -m pip install --user -r requirements.txt
-mcp
+# YouTube MCP server dependencies. Install into a virtual environment:
+#   uv venv && uv pip install -r requirements.txt
+mcp>=2,<3
 yt-dlp
